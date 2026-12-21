@@ -1,0 +1,28 @@
+kind: transform
+name: transaksi_bersih
+description: "Transaksi selesai, digabung dengan pelanggan dan produk, plus nilai Rupiah"
+transform: |
+  SELECT
+    t.order_id,
+    CAST(t.tanggal AS DATE)      AS tanggal,
+    t.customer_id,
+    c.kota,
+    c.segmen,
+    t.product_id,
+    p.kategori,
+    t.qty,
+    p.harga,
+    t.qty * p.harga              AS nilai
+  FROM ref('source.transaksi') t
+  JOIN ref('source.pelanggan') c USING (customer_id)
+  JOIN ref('source.produk') p USING (product_id)
+  WHERE t.status = 'SELESAI'
+inputs:
+  - ref: source.transaksi
+  - ref: source.pelanggan
+  - ref: source.produk
+audits:
+  - type: not_null
+    columns: [order_id, customer_id, nilai]
+  - type: unique
+    columns: [order_id]

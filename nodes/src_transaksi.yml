@@ -1,0 +1,12 @@
+kind: source
+name: transaksi
+description: "Transaksi penjualan harian"
+source: csv
+table: "data/transaksi.csv"
+columns:
+  order_id: "ID transaksi"
+  customer_id: "ID pelanggan"
+  product_id: "ID produk"
+  tanggal: "Tanggal transaksi"
+  qty: "Jumlah unit"
+  status: "SELESAI, BATAL, atau RETUR"

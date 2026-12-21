@@ -1,0 +1,11 @@
+kind: source
+name: pelanggan
+description: "Master pelanggan (data fiktif untuk demo)"
+source: csv
+table: "data/pelanggan.csv"
+columns:
+  customer_id: "ID pelanggan"
+  nama: "Nama pelanggan"
+  kota: "Kota"
+  segmen: "Retail atau Grosir"
+  tanggal_daftar: "Tanggal pelanggan terdaftar"

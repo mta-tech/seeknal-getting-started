@@ -1,0 +1,10 @@
+kind: source
+name: produk
+description: "Katalog produk dan harga"
+source: csv
+table: "data/produk.csv"
+columns:
+  product_id: "ID produk"
+  nama_produk: "Nama produk"
+  kategori: "Kategori produk"
+  harga: "Harga satuan (Rupiah)"

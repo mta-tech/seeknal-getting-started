@@ -1,0 +1,28 @@
+kind: feature_group
+name: fitur_pelanggan
+description: "Fitur pelanggan untuk model churn / rekomendasi"
+entity:
+  name: pelanggan
+  join_keys: [customer_id]
+materialization:
+  event_time_col: event_time
+  offline:
+    enabled: true
+    format: parquet
+features:
+  jumlah_transaksi: { dtype: int, description: "Jumlah transaksi selesai" }
+  total_belanja:    { dtype: float, description: "Total belanja (Rupiah)" }
+  rata_belanja:     { dtype: float, description: "Rata-rata nilai per transaksi" }
+  kategori_favorit: { dtype: string, description: "Kategori paling sering dibeli" }
+transform: |
+  SELECT
+    customer_id,
+    CAST(COUNT(*) AS BIGINT)     AS jumlah_transaksi,
+    CAST(SUM(nilai) AS DOUBLE)   AS total_belanja,
+    CAST(AVG(nilai) AS DOUBLE)   AS rata_belanja,
+    MODE(kategori)               AS kategori_favorit,
+    MAX(tanggal)                 AS event_time
+  FROM source
+  GROUP BY customer_id
+inputs:
+  - ref: transform.transaksi_bersih

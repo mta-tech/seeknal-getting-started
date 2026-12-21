@@ -1,0 +1,16 @@
+kind: transform
+name: omzet_harian_kota
+description: "Omzet harian per kota dan kategori"
+transform: |
+  SELECT
+    tanggal,
+    kota,
+    kategori,
+    COUNT(*)    AS jumlah_transaksi,
+    SUM(qty)    AS total_unit,
+    SUM(nilai)  AS omzet
+  FROM ref('transform.transaksi_bersih')
+  GROUP BY tanggal, kota, kategori
+  ORDER BY tanggal, kota, kategori
+inputs:
+  - ref: transform.transaksi_bersih
